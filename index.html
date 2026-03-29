@@ -3,760 +3,1022 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HR Onboarding Portal</title>
+  <title>Hiring & Onboarding Transparency Portal</title>
   <style>
     :root {
       --bg: #0f172a;
       --panel: #111827;
       --panel-2: #1f2937;
       --card: #ffffff;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #3b82f6;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
-      --shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      --muted: #64748b;
+      --text: #0f172a;
+      --text-light: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
       --radius: 18px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
       color: var(--text);
     }
 
-    .app {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 270px 1fr;
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      padding: 28px 20px 24px;
     }
 
-    .sidebar {
-      background: rgba(15, 23, 42, 0.95);
-      border-right: 1px solid var(--border);
-      padding: 24px 18px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
+    .header-wrap,
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 10px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 26px;
-      line-height: 1.5;
-    }
-
-    .nav-btn {
-      width: 100%;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 14px;
-      margin-bottom: 12px;
-      text-align: left;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .nav-btn:hover,
-    .nav-btn.active {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: #60a5fa;
-    }
-
-    .content {
-      padding: 28px;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(34, 197, 94, 0.18));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
+    h1 {
       margin: 0 0 10px;
-      font-size: 1.9rem;
+      font-size: 2rem;
+      line-height: 1.2;
     }
 
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
+    .hero-copy {
       max-width: 900px;
+      color: #dbeafe;
+      line-height: 1.6;
+      margin: 0;
     }
 
-    .grid {
+    main {
+      padding: 24px 20px 40px;
+    }
+
+    .top-controls {
       display: grid;
-      gap: 20px;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .grid.two {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .grid.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .card {
-      background: rgba(17, 24, 39, 0.95);
-      border: 1px solid var(--border);
+    .panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: var(--radius);
-      padding: 20px;
       box-shadow: var(--shadow);
+      padding: 18px;
     }
 
-    .card h2,
-    .card h3 {
+    .panel h2,
+    .panel h3 {
       margin-top: 0;
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
-    .candidate-header {
+    .role-toggle {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .status-hired { color: #86efac; border-color: rgba(134, 239, 172, 0.35); }
-    .status-review { color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); }
-    .status-declined { color: #fca5a5; border-color: rgba(252, 165, 165, 0.35); }
-
-    .progress-wrap {
-      margin: 18px 0;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-
-    .progress {
-      width: 100%;
-      height: 18px;
-      border-radius: 999px;
-      background: #0b1220;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .reason-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      line-height: 1.55;
-    }
-
-    .label {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--text);
-      outline: none;
-      font-size: 0.96rem;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .full { grid-column: 1 / -1; }
-
-    .btn {
+    .role-btn,
+    .filter-btn,
+    .action-btn {
       border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
+      border-radius: 999px;
+      padding: 10px 16px;
       cursor: pointer;
       font-weight: 600;
       transition: 0.2s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #22c55e);
+    .role-btn,
+    .filter-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .role-btn.active,
+    .filter-btn.active {
+      background: var(--accent);
       color: white;
     }
 
-    .btn-secondary {
-      background: #111827;
+    .action-btn {
+      background: var(--accent);
       color: white;
-      border: 1px solid var(--border);
+      margin-top: 14px;
     }
 
-    .btn:hover { transform: translateY(-1px); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
+    .action-btn.secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      margin-left: 8px;
     }
 
-    th, td {
-      padding: 12px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .small {
-      font-size: 0.9rem;
-    }
-
-    .profile-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .profile-item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .checklist {
-      display: grid;
-      gap: 12px;
-    }
-
-    .check-row {
+    .filters {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #22c55e;
-      cursor: pointer;
+    .dashboard {
+      display: none;
     }
 
-    .badge {
-      font-size: 0.78rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: inline-block;
+    .dashboard.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e5e7eb;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
       font-weight: 700;
     }
-
-    .green { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    .blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
-    .orange { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
 
     .section-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      margin: 8px 0 14px;
+      gap: 12px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .app-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .title-wrap h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-review { background: #eff6ff; color: #1d4ed8; }
+    .status-interview { background: #fef3c7; color: #92400e; }
+    .status-decision { background: #ede9fe; color: #6d28d9; }
+    .status-onboarding { background: #dcfce7; color: #166534; }
+    .status-closed { background: #fee2e2; color: #991b1b; }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .detail-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .detail-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .timeline {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .timeline h4,
+    .confidentiality-note h4 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+    }
+
+    .timeline-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
       margin-bottom: 12px;
-      flex-wrap: wrap;
     }
 
-    @media (max-width: 1080px) {
-      .grid.two,
-      .grid.three,
-      .form-grid,
-      .profile-list {
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+      background: #cbd5e1;
+    }
+
+    .timeline-step.completed .dot,
+    .timeline-step.current .dot {
+      background: var(--accent);
+    }
+
+    .timeline-step p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .timeline-step strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .feedback,
+    .confidentiality-note,
+    .dashboard-note {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      line-height: 1.5;
+    }
+
+    .feedback {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .confidentiality-note {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+
+    .dashboard-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+    }
+
+    .meeting-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .meeting-box ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 1000px) {
+      .top-controls,
+      .stats-grid,
+      .card-grid,
+      .details-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 860px) {
-      .app {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      header {
+        padding: 22px 16px;
       }
 
-      .sidebar {
-        position: relative;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+      main {
+        padding: 18px 16px 34px;
       }
 
-      .content {
-        padding: 18px;
+      .card-head {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand">OnboardTrack HR</div>
-      <div class="subtitle">A simple HTML onboarding workflow for recruiters, candidates, and HR teams.</div>
+  <header>
+    <div class="header-wrap">
+      <div class="eyebrow">Prototype v2 · Dynamic hiring transparency</div>
+      <h1>Hiring & Onboarding Transparency Portal</h1>
+      <p class="hero-copy">
+        This updated prototype removes a misleading linear percentage model and replaces it with clearer, role-based visibility.
+        Candidates see what is happening now, who owns the step, what comes next, the typical timing, and whether they need to do anything.
+        Recruiters and HR teams get operational dashboards that support multiple jobs, multiple applicants, and post-hire onboarding workflows.
+      </p>
+    </div>
+  </header>
 
-      <button class="nav-btn active" data-page="candidatePage">Candidate Portal</button>
-      <button class="nav-btn" data-page="recruiterPage">Recruiter View</button>
-      <button class="nav-btn" data-page="hrPage">HR View</button>
-    </aside>
-
-    <main class="content">
-      <section id="candidatePage" class="page active">
-        <div class="hero">
-          <h1>Candidate Application Status</h1>
-          <p>
-            This portal helps the candidate clearly see who their recruiter is, where they are in the process,
-            and the reason behind the current decision or status so there is less confusion during periods of low communication.
-          </p>
+  <main>
+    <section class="top-controls">
+      <div class="panel">
+        <h2>Role-based experience</h2>
+        <p class="subtle">
+          Switch between Candidate, Recruiter, and HR views. Each view reflects the same workflow differently, based on what that audience needs to know.
+        </p>
+        <div class="role-toggle">
+          <button class="role-btn active" data-role="candidate">Candidate View</button>
+          <button class="role-btn" data-role="recruiter">Recruiter View</button>
+          <button class="role-btn" data-role="hr">HR View</button>
         </div>
+      </div>
 
-        <div class="grid two">
-          <div class="card">
-            <div class="candidate-header">
-              <div>
-                <h2 id="candidateName">Jordan Smith</h2>
-                <div class="muted">Application ID: CAN-2048</div>
+      <div class="panel">
+        <h3>Status filters</h3>
+        <p class="subtle">Filter applications by real-world status labels rather than vague phrases like “In Progress.”</p>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="review">Recruiter Review</button>
+          <button class="filter-btn" data-filter="interview">Interview Stage</button>
+          <button class="filter-btn" data-filter="decision">Decision Review</button>
+          <button class="filter-btn" data-filter="onboarding">Onboarding</button>
+          <button class="filter-btn" data-filter="closed">Closed</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="candidate" class="dashboard active">
+      <div class="dashboard-note">
+        <strong>Candidate design principle:</strong> Provide visibility and clarity without exposing confidential internal scoring, reviewer notes, or protected decision-making details.
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Applications</div><div class="stat-value">4</div></div>
+        <div class="stat-card"><div class="stat-label">Awaiting Recruiter Review</div><div class="stat-value">1</div></div>
+        <div class="stat-card"><div class="stat-label">In Active Interview Process</div><div class="stat-value">2</div></div>
+        <div class="stat-card"><div class="stat-label">Closed</div><div class="stat-value">1</div></div>
+      </div>
+
+      <div class="section-title">
+        <h2>My job applications</h2>
+      </div>
+
+      <div class="card-grid" id="candidate-cards">
+        <article class="app-card" data-category="interview">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Security Operations Analyst</h3>
+              <div class="subtle">Applied March 4 · Requisition #1048 · Seattle, WA</div>
+            </div>
+            <span class="badge status-interview">Interview completed</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">Hiring team + HR</div>
               </div>
-              <div id="candidateStatusPill" class="pill status-review">Under Review</div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Final decision review</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Typical timing</div>
+                <div class="detail-value">3–5 business days</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Action needed</div>
+                <div class="detail-value">None at this time</div>
+              </div>
             </div>
 
-            <div class="progress-wrap">
-              <div class="progress-meta">
-                <span>Overall Progress</span>
-                <strong><span id="progressText">65</span>%</strong>
+            <div class="timeline">
+              <h4>Application journey</h4>
+              <div class="timeline-step completed">
+                <div class="dot"></div>
+                <div>
+                  <strong>Application submitted</strong>
+                  <p>Your application was successfully received.</p>
+                </div>
               </div>
-              <div class="progress">
-                <div id="progressBar" class="progress-bar" style="width:65%"></div>
+              <div class="timeline-step completed">
+                <div class="dot"></div>
+                <div>
+                  <strong>Resume under recruiter review</strong>
+                  <p>Initial qualifications review completed.</p>
+                </div>
+              </div>
+              <div class="timeline-step current">
+                <div class="dot"></div>
+                <div>
+                  <strong>Interview feedback being consolidated</strong>
+                  <p>The hiring team is combining feedback from interviewers before the final review step.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="dot"></div>
+                <div>
+                  <strong>Final decision pending approval</strong>
+                  <p>You will receive an email when a decision is ready.</p>
+                </div>
               </div>
             </div>
 
-            <div class="grid">
-              <div>
-                <span class="label">Assigned Recruiter</span>
-                <div class="reason-box" id="assignedRecruiter">Taylor Brooks</div>
+            <div class="confidentiality-note">
+              <h4>Transparency note</h4>
+              We show where you are in the process, who owns the step, and what to expect next. Internal assessments, interview scoring, and confidential hiring discussions are not displayed.
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-category="review">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>IT Support Specialist</h3>
+              <div class="subtle">Applied March 9 · Requisition #1061 · Tacoma, WA</div>
+            </div>
+            <span class="badge status-review">Resume under recruiter review</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">Recruiting team</div>
               </div>
-              <div>
-                <span class="label">Current Stage</span>
-                <div class="reason-box" id="currentStage">Interview Completed</div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Phone screen decision</div>
               </div>
-              <div>
-                <span class="label">Why This Decision / Status Was Given</span>
-                <div class="reason-box" id="candidateReason">
-                  Strong communication skills, prior relevant experience, and a positive interview. Final HR review is still pending before an offer is fully completed.
+              <div class="detail-box">
+                <div class="detail-label">Typical timing</div>
+                <div class="detail-value">3–7 business days</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Action needed</div>
+                <div class="detail-value">None at this time</div>
+              </div>
+            </div>
+
+            <div class="timeline">
+              <h4>Application journey</h4>
+              <div class="timeline-step completed">
+                <div class="dot"></div>
+                <div>
+                  <strong>Application submitted</strong>
+                  <p>Your application is in the system and assigned to a recruiter.</p>
+                </div>
+              </div>
+              <div class="timeline-step current">
+                <div class="dot"></div>
+                <div>
+                  <strong>In review by recruiting team</strong>
+                  <p>Your experience is being compared to the role requirements.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="dot"></div>
+                <div>
+                  <strong>Phone screen decision</strong>
+                  <p>If selected, the recruiter will contact you with scheduling options.</p>
                 </div>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="card">
-            <h3>What the Candidate Can See</h3>
-            <table>
-              <tbody>
-                <tr>
-                  <td class="small"><strong>Recruiter</strong></td>
-                  <td class="small">The assigned recruiting contact for the application.</td>
-                </tr>
-                <tr>
-                  <td class="small"><strong>Status %</strong></td>
-                  <td class="small">A progress bar from 0% to 100% so the candidate knows how far along the process is.</td>
-                </tr>
-                <tr>
-                  <td class="small"><strong>Decision Reason</strong></td>
-                  <td class="small">Why they were advanced, placed on hold, hired, or not selected.</td>
-                </tr>
-                <tr>
-                  <td class="small"><strong>Current Stage</strong></td>
-                  <td class="small">Whether the application is under review, interviewing, in HR processing, or completed.</td>
-                </tr>
-              </tbody>
-            </table>
+        <article class="app-card" data-category="onboarding">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Corporate Security Coordinator</h3>
+              <div class="subtle">Offer accepted March 11 · Start date April 8</div>
+            </div>
+            <span class="badge status-onboarding">Onboarding in progress</span>
           </div>
-        </div>
-      </section>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">HR onboarding</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Complete payroll and compliance documents</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Typical timing</div>
+                <div class="detail-value">1–3 business days</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Action needed</div>
+                <div class="detail-value">Upload ID and complete tax forms</div>
+              </div>
+            </div>
 
-      <section id="recruiterPage" class="page">
-        <div class="hero">
-          <h1>Recruiter View</h1>
-          <p>
-            Recruiters control the candidate-facing status, assigned recruiter, progress percentage, and visible reason for the current application outcome.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="section-title">
-            <h2>Update Candidate Status</h2>
-            <span class="badge blue">Recruiting Controlled</span>
-          </div>
-
-          <div class="form-grid">
-            <div>
-              <label class="label" for="inputName">Candidate Name</label>
-              <input id="inputName" value="Jordan Smith" />
-            </div>
-            <div>
-              <label class="label" for="inputRecruiter">Recruiter Name</label>
-              <input id="inputRecruiter" value="Taylor Brooks" />
-            </div>
-            <div>
-              <label class="label" for="inputStatus">Application Status</label>
-              <select id="inputStatus">
-                <option value="Under Review" selected>Under Review</option>
-                <option value="Interview Scheduled">Interview Scheduled</option>
-                <option value="Interview Completed">Interview Completed</option>
-                <option value="Hired">Hired</option>
-                <option value="Not Selected">Not Selected</option>
-              </select>
-            </div>
-            <div>
-              <label class="label" for="inputStage">Current Stage</label>
-              <input id="inputStage" value="Interview Completed" />
-            </div>
-            <div>
-              <label class="label" for="inputProgress">Progress Percentage (0-100)</label>
-              <input id="inputProgress" type="number" min="0" max="100" value="65" />
-            </div>
-            <div>
-              <label class="label" for="inputDecisionScore">Why Hired / Why Not Hired Score</label>
-              <input id="inputDecisionScore" type="number" min="0" max="100" value="82" />
-            </div>
-            <div class="full">
-              <label class="label" for="inputReason">Visible Candidate Reason</label>
-              <textarea id="inputReason">Strong communication skills, prior relevant experience, and a positive interview. Final HR review is still pending before an offer is fully completed.</textarea>
-            </div>
-            <div class="full" style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="updateCandidateView()">Save Recruiter Update</button>
-              <button class="btn btn-secondary" onclick="loadRejectedDemo()">Load Not Selected Example</button>
-              <button class="btn btn-secondary" onclick="loadHiredDemo()">Load Hired Example</button>
+            <div class="timeline">
+              <h4>Onboarding progress</h4>
+              <div class="timeline-step completed">
+                <div class="dot"></div>
+                <div>
+                  <strong>Offer accepted</strong>
+                  <p>Your acceptance has been recorded.</p>
+                </div>
+              </div>
+              <div class="timeline-step current">
+                <div class="dot"></div>
+                <div>
+                  <strong>Identity and contact profile setup</strong>
+                  <p>Confirm your personal details and contact information.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="dot"></div>
+                <div>
+                  <strong>Compliance and payroll setup</strong>
+                  <p>Complete required forms to stay on schedule for your start date.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="dot"></div>
+                <div>
+                  <strong>First-week task checklist</strong>
+                  <p>Receive equipment, orientation steps, and training tasks.</p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" style="margin-top:20px;">
-          <h3>Recruiter Snapshot</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Candidate</th>
-                <th>Recruiter</th>
-                <th>Status</th>
-                <th>Progress</th>
-                <th>Decision Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td id="tableName">Jordan Smith</td>
-                <td id="tableRecruiter">Taylor Brooks</td>
-                <td id="tableStatus"><span class="badge blue">Under Review</span></td>
-                <td id="tableProgress">65%</td>
-                <td id="tableDecisionScore">82%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="hrPage" class="page">
-        <div class="hero">
-          <h1>HR Onboarding View</h1>
-          <p>
-            Once a candidate is hired, HR can view their profile details, confirm missing I-9 documents, and check onboarding completion items.
-          </p>
-        </div>
-
-        <div class="grid two">
-          <div class="card">
-            <div class="section-title">
-              <h2>Candidate Profile</h2>
-              <span class="badge green">HR Only</span>
+        <article class="app-card" data-category="closed">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Business Systems Analyst</h3>
+              <div class="subtle">Applied February 26 · Requisition #1014 · Remote</div>
+            </div>
+            <span class="badge status-closed">Closed</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Current status</div>
+                <div class="detail-value">Application closed</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">Recruiting team</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">No further action</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Action needed</div>
+                <div class="detail-value">None</div>
+              </div>
             </div>
 
-            <div class="profile-list">
-              <div class="profile-item"><span class="label">First Name</span><strong id="hrFirstName">Jordan</strong></div>
-              <div class="profile-item"><span class="label">Last Name</span><strong id="hrLastName">Smith</strong></div>
-              <div class="profile-item"><span class="label">Email</span><strong id="hrEmail">jordan.smith@email.com</strong></div>
-              <div class="profile-item"><span class="label">Phone</span><strong id="hrPhone">(555) 123-4567</strong></div>
-              <div class="profile-item"><span class="label">Last 4 of SSN</span><strong id="hrSSN">4821</strong></div>
-              <div class="profile-item"><span class="label">Address</span><strong id="hrAddress">123 Main St, Tacoma, WA 98402</strong></div>
+            <div class="feedback">
+              <strong>Optional feedback</strong><br />
+              Thank you for your time and interest. We selected another candidate whose experience aligned more closely with the immediate needs of this role. We encourage you to apply for future opportunities.
             </div>
           </div>
+        </article>
+      </div>
+    </section>
 
-          <div class="card">
-            <div class="section-title">
-              <h2>I-9 Document Checklist</h2>
-              <span id="i9CompletionBadge" class="badge orange">Missing Items</span>
+    <section id="recruiter" class="dashboard">
+      <div class="dashboard-note">
+        <strong>Recruiter design principle:</strong> Reduce repetitive status emails, manage multiple openings at once, and give recruiters a clean way to communicate candidate-facing updates without exposing internal decision logic.
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Open requisitions</div><div class="stat-value">6</div></div>
+        <div class="stat-card"><div class="stat-label">Total applicants</div><div class="stat-value">143</div></div>
+        <div class="stat-card"><div class="stat-label">Interviews this week</div><div class="stat-value">12</div></div>
+        <div class="stat-card"><div class="stat-label">Status emails prevented</div><div class="stat-value">48</div></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Recruiter workflow dashboard</h2>
+      </div>
+
+      <div class="card-grid" id="recruiter-cards">
+        <article class="app-card" data-category="review">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Requisition #1048 · Security Operations Analyst</h3>
+              <div class="subtle">Owner: Jasmine Lee · 32 applicants · 5 shortlisted</div>
             </div>
-
-            <div class="checklist">
-              <label class="check-row"><input type="checkbox" class="i9box" /> Passport or List A Document</label>
-              <label class="check-row"><input type="checkbox" class="i9box" checked /> Driver License / State ID</label>
-              <label class="check-row"><input type="checkbox" class="i9box" /> Social Security Card / Supporting Document</label>
-              <label class="check-row"><input type="checkbox" class="i9box" checked /> Section 1 Completed</label>
-              <label class="check-row"><input type="checkbox" class="i9box" /> Section 2 Verified</label>
+            <span class="badge status-review">Active recruiting</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Current bottleneck</div>
+                <div class="detail-value">Manager review turnaround</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Candidate-facing update</div>
+                <div class="detail-value">Resume under recruiter review</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Typical timing shown to candidates</div>
+                <div class="detail-value">3–7 business days</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next recruiter task</div>
+                <div class="detail-value">Collect hiring manager shortlist</div>
+              </div>
+            </div>
+            <div class="confidentiality-note">
+              Candidate-visible language stays clear and honest, while internal scorecards and ranking logic remain restricted to recruiter and hiring team workflows.
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" style="margin-top:20px;">
-          <div class="section-title">
-            <h2>Direct Deposit Form</h2>
-            <span class="badge blue">Payroll Setup</span>
+        <article class="app-card" data-category="interview">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Interview pipeline</h3>
+              <div class="subtle">Multiple roles · Consolidated live view</div>
+            </div>
+            <span class="badge status-interview">Feedback consolidation</span>
           </div>
-          <div class="form-grid">
-            <div>
-              <label class="label">Bank Name</label>
-              <input placeholder="Enter bank name" />
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Candidates awaiting feedback</div>
+                <div class="detail-value">7</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">Interview panel + recruiter</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Decision meeting with hiring manager</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Candidate updates sent today</div>
+                <div class="detail-value">9</div>
+              </div>
             </div>
-            <div>
-              <label class="label">Account Holder Name</label>
-              <input placeholder="Enter full account holder name" />
-            </div>
-            <div>
-              <label class="label">Routing Number</label>
-              <input placeholder="Enter routing number" />
-            </div>
-            <div>
-              <label class="label">Account Number</label>
-              <input placeholder="Enter account number" />
-            </div>
-            <div>
-              <label class="label">Account Type</label>
-              <select>
-                <option>Checking</option>
-                <option>Savings</option>
-              </select>
-            </div>
-            <div>
-              <label class="label">Deposit Type</label>
-              <select>
-                <option>Full Net Pay</option>
-                <option>Partial Deposit</option>
-              </select>
-            </div>
-            <div class="full">
-              <label class="check-row"><input type="checkbox" style="width:18px; height:18px;" /> I authorize the company to deposit payroll to the account listed above.</label>
-            </div>
-            <div class="full" style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-primary">Save Direct Deposit</button>
-              <button class="btn btn-secondary">Upload Voided Check</button>
+            <div class="feedback">
+              <strong>Suggested portal message:</strong><br />
+              Interview feedback is being consolidated. Final review timing typically takes 3–5 business days after the final interview.
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="card" style="margin-top:20px;">
-          <div class="section-title">
-            <h2>HR Notes</h2>
-            <span class="badge blue">Onboarding Tracking</span>
+        <article class="app-card" data-category="decision">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Decision review queue</h3>
+              <div class="subtle">Approvals, compensation review, and final communication planning</div>
+            </div>
+            <span class="badge status-decision">Pending approvals</span>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Task</th>
-                <th>Status</th>
-                <th>Owner</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Offer Accepted</td>
-                <td><span class="badge green">Complete</span></td>
-                <td>Recruiter</td>
-              </tr>
-              <tr>
-                <td>Background Review</td>
-                <td><span class="badge orange">Pending</span></td>
-                <td>HR</td>
-              </tr>
-              <tr>
-                <td>I-9 Verification</td>
-                <td><span class="badge orange" id="i9StatusText">Pending</span></td>
-                <td>HR</td>
-              </tr>
-              <tr>
-                <td>Start Date Confirmed</td>
-                <td><span class="badge blue">In Progress</span></td>
-                <td>HR</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Offers pending approval</div>
+                <div class="detail-value">3</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Rejections pending closure</div>
+                <div class="detail-value">11</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Candidate-facing next step</div>
+                <div class="detail-value">Final decision pending approval</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Risk</div>
+                <div class="detail-value">Delay due to cross-functional approvers</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-category="closed">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Closure and candidate experience</h3>
+              <div class="subtle">Clear end states reduce confusion and protect employer brand</div>
+            </div>
+            <span class="badge status-closed">Closure required</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Candidates awaiting closeout notice</div>
+                <div class="detail-value">11</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Optional feedback enabled</div>
+                <div class="detail-value">Yes</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Closure SLA</div>
+                <div class="detail-value">Within 2 business days of final decision</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Brand goal</div>
+                <div class="detail-value">No ghosting</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="hr" class="dashboard">
+      <div class="dashboard-note">
+        <strong>HR design principle:</strong> Hiring does not stop at acceptance. The workflow continues into onboarding, compliance, payroll, identity setup, and first-week task management.
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">New hires this month</div><div class="stat-value">8</div></div>
+        <div class="stat-card"><div class="stat-label">Profiles awaiting verification</div><div class="stat-value">5</div></div>
+        <div class="stat-card"><div class="stat-label">Payroll setups pending</div><div class="stat-value">3</div></div>
+        <div class="stat-card"><div class="stat-label">First-week tasks assigned</div><div class="stat-value">21</div></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Onboarding operations dashboard</h2>
+      </div>
+
+      <div class="card-grid" id="hr-cards">
+        <article class="app-card" data-category="onboarding">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Identity and contact profile</h3>
+              <div class="subtle">Collect and verify legal name, preferred name, email, phone, and emergency contacts</div>
+            </div>
+            <span class="badge status-onboarding">Core onboarding</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Profiles pending</div>
+                <div class="detail-value">5</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">HR operations</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Identity verification</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Candidate action</div>
+                <div class="detail-value">Upload identification documents</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-category="onboarding">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Compliance documents</h3>
+              <div class="subtle">I-9, policy acknowledgments, agreements, and role-specific requirements</div>
+            </div>
+            <span class="badge status-onboarding">Document workflow</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Packets sent</div>
+                <div class="detail-value">8</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Awaiting signature</div>
+                <div class="detail-value">3</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Typical timing</div>
+                <div class="detail-value">1–2 business days</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Escalation trigger</div>
+                <div class="detail-value">No response after 48 hours</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-category="onboarding">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>Payroll setup</h3>
+              <div class="subtle">Tax forms, direct deposit, and employment system provisioning</div>
+            </div>
+            <span class="badge status-onboarding">Payroll pending</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Pending setups</div>
+                <div class="detail-value">3</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Blocked by</div>
+                <div class="detail-value">Missing direct deposit details</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next expected step</div>
+                <div class="detail-value">Payroll validation</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Action needed</div>
+                <div class="detail-value">Complete banking details form</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-category="onboarding">
+          <div class="card-head">
+            <div class="title-wrap">
+              <h3>First-week task tracking</h3>
+              <div class="subtle">Equipment, orientation, access requests, and manager-owned training tasks</div>
+            </div>
+            <span class="badge status-onboarding">Task tracking</span>
+          </div>
+          <div class="card-body">
+            <div class="details-grid">
+              <div class="detail-box">
+                <div class="detail-label">Assigned tasks</div>
+                <div class="detail-value">21</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Completed</div>
+                <div class="detail-value">9</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Current owner</div>
+                <div class="detail-value">HR + hiring manager + IT</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Next step</div>
+                <div class="detail-value">Provision system access before start date</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="meeting-box panel">
+      <h3>Recommended team meeting topics</h3>
+      <p class="subtle">
+        Your classmate’s feedback also points to a product planning conversation, not just a code update. This section can support your group meeting or Teams call.
+      </p>
+      <ul>
+        <li>Define scope for Candidate, Recruiter, and HR dashboards.</li>
+        <li>Agree on which statuses are candidate-visible versus internal-only.</li>
+        <li>Decide whether optional rejection feedback will be included in the prototype.</li>
+        <li>Assign ownership for front-end design, content logic, presentation, and demo walkthrough.</li>
+        <li>Confirm how dynamic filtering, multiple job applications, and onboarding tasks will be shown in the final deliverable.</li>
+      </ul>
+      <button class="action-btn" id="meetingBtn">Generate Teams Call Agenda</button>
+      <button class="action-btn secondary" id="resetBtn">Reset Filters</button>
+      <div id="agendaBox" class="feedback hidden">
+        <strong>Suggested Teams agenda</strong><br /><br />
+        1. Review project goal and intended audience<br />
+        2. Confirm role-based views and user stories<br />
+        3. Finalize status language and confidentiality boundaries<br />
+        4. Review dashboard layout and data elements<br />
+        5. Divide deliverables and assign owners<br />
+        6. Confirm presentation flow and next milestones
+      </div>
+    </section>
+  </main>
 
   <script>
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const pages = document.querySelectorAll('.page');
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const dashboards = document.querySelectorAll('.dashboard');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const allCards = document.querySelectorAll('.app-card');
+    const meetingBtn = document.getElementById('meetingBtn');
+    const agendaBox = document.getElementById('agendaBox');
+    const resetBtn = document.getElementById('resetBtn');
 
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        navButtons.forEach(b => b.classList.remove('active'));
-        pages.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.page).classList.add('active');
+    roleButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        roleButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const selectedRole = button.dataset.role;
+        dashboards.forEach(dashboard => {
+          dashboard.classList.toggle('active', dashboard.id === selectedRole);
+        });
       });
     });
 
-    function getStatusClass(status) {
-      if (status === 'Hired') return 'status-hired';
-      if (status === 'Not Selected') return 'status-declined';
-      return 'status-review';
-    }
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
 
-    function getBadgeMarkup(status) {
-      if (status === 'Hired') return '<span class="badge green">Hired</span>';
-      if (status === 'Not Selected') return '<span class="badge red">Not Selected</span>';
-      if (status === 'Interview Completed') return '<span class="badge blue">Interview Completed</span>';
-      if (status === 'Interview Scheduled') return '<span class="badge blue">Interview Scheduled</span>';
-      return '<span class="badge blue">Under Review</span>';
-    }
-
-    function updateCandidateView() {
-      const name = document.getElementById('inputName').value;
-      const recruiter = document.getElementById('inputRecruiter').value;
-      const status = document.getElementById('inputStatus').value;
-      const stage = document.getElementById('inputStage').value;
-      const reason = document.getElementById('inputReason').value;
-      const progressValue = Math.max(0, Math.min(100, Number(document.getElementById('inputProgress').value) || 0));
-      const decisionScore = Math.max(0, Math.min(100, Number(document.getElementById('inputDecisionScore').value) || 0));
-
-      document.getElementById('candidateName').textContent = name;
-      document.getElementById('assignedRecruiter').textContent = recruiter;
-      document.getElementById('currentStage').textContent = stage;
-      document.getElementById('candidateReason').textContent = reason;
-      document.getElementById('progressText').textContent = progressValue;
-      document.getElementById('progressBar').style.width = progressValue + '%';
-
-      const statusPill = document.getElementById('candidateStatusPill');
-      statusPill.textContent = status;
-      statusPill.className = 'pill ' + getStatusClass(status);
-
-      document.getElementById('tableName').textContent = name;
-      document.getElementById('tableRecruiter').textContent = recruiter;
-      document.getElementById('tableStatus').innerHTML = getBadgeMarkup(status);
-      document.getElementById('tableProgress').textContent = progressValue + '%';
-      document.getElementById('tableDecisionScore').textContent = decisionScore + '%';
-    }
-
-    function loadRejectedDemo() {
-      document.getElementById('inputName').value = 'Jordan Smith';
-      document.getElementById('inputRecruiter').value = 'Taylor Brooks';
-      document.getElementById('inputStatus').value = 'Not Selected';
-      document.getElementById('inputStage').value = 'Application Closed';
-      document.getElementById('inputProgress').value = 100;
-      document.getElementById('inputDecisionScore').value = 48;
-      document.getElementById('inputReason').value = 'The candidate interviewed professionally, but another applicant had more direct experience for the position. The candidate may be considered for future openings.';
-      updateCandidateView();
-    }
-
-    function loadHiredDemo() {
-      document.getElementById('inputName').value = 'Jordan Smith';
-      document.getElementById('inputRecruiter').value = 'Taylor Brooks';
-      document.getElementById('inputStatus').value = 'Hired';
-      document.getElementById('inputStage').value = 'HR Onboarding';
-      document.getElementById('inputProgress').value = 92;
-      document.getElementById('inputDecisionScore').value = 91;
-      document.getElementById('inputReason').value = 'The candidate demonstrated strong communication, relevant experience, and a good cultural fit. HR is now completing onboarding and document verification.';
-      updateCandidateView();
-    }
-
-    function updateI9Status() {
-      const boxes = Array.from(document.querySelectorAll('.i9box'));
-      const allChecked = boxes.every(box => box.checked);
-      const badge = document.getElementById('i9CompletionBadge');
-      const statusText = document.getElementById('i9StatusText');
-
-      if (allChecked) {
-        badge.textContent = 'Complete';
-        badge.className = 'badge green';
-        statusText.textContent = 'Complete';
-        statusText.className = 'badge green';
-      } else {
-        badge.textContent = 'Missing Items';
-        badge.className = 'badge orange';
-        statusText.textContent = 'Pending';
-        statusText.className = 'badge orange';
-      }
-    }
-
-    document.querySelectorAll('.i9box').forEach(box => {
-      box.addEventListener('change', updateI9Status);
+        const filter = button.dataset.filter;
+        allCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
     });
 
-    updateI9Status();
-    updateCandidateView();
+    meetingBtn.addEventListener('click', () => {
+      agendaBox.classList.toggle('hidden');
+      meetingBtn.textContent = agendaBox.classList.contains('hidden')
+        ? 'Generate Teams Call Agenda'
+        : 'Hide Teams Call Agenda';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      allCards.forEach(card => {
+        card.style.display = 'block';
+      });
+    });
   </script>
 </body>
 </html>
